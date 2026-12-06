@@ -167,54 +167,19 @@ private:
                        , const XMLCh*   const enumStr
                        , MemoryManager* const manager) const;
 
-// -----------------------------------------------------------------------
-// Getter methods
-// -----------------------------------------------------------------------
-
-    inline const XMLCh*         getContent() const;
-
-// -----------------------------------------------------------------------
-// Setter methods
-// -----------------------------------------------------------------------
-
-    inline void                 setContent(const XMLCh* const content);
-
     // -----------------------------------------------------------------------
     //  Unimplemented constructors and operators
     // -----------------------------------------------------------------------
     ListDatatypeValidator(const ListDatatypeValidator&);
     ListDatatypeValidator& operator=(const ListDatatypeValidator&);
-
-    // -----------------------------------------------------------------------
-    //  Private data members
-    //
-    //  fContent
-    //      temporary var referencing the content to be validated,
-    //      for error reporting purpose.
-    //
-    // -----------------------------------------------------------------------
-     const XMLCh*         fContent;
 };
 
 // -----------------------------------------------------------------------
 // Getter methods
 // -----------------------------------------------------------------------
-inline const XMLCh* ListDatatypeValidator::getContent() const
-{
-    return fContent;
-}
-
 inline bool ListDatatypeValidator::isAtomic() const
 {
     return false;
-}
-
-// -----------------------------------------------------------------------
-// Setter methods
-// -----------------------------------------------------------------------
-inline void ListDatatypeValidator::setContent(const XMLCh* const content)
-{
-    fContent = content;
 }
 
 XERCES_CPP_NAMESPACE_END
