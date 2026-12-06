@@ -140,6 +140,14 @@
  ***/
 #undef XERCES_GRAMMAR_SERIALIZATION_LEVEL
 
+/**
+ * ZORBA_XERCES_FORK_PATCHLEVEL is defined only by the zorba-processor fork
+ * (https://github.com/zorba-processor/xerces-c); its value is N of the fork
+ * tag v3.3.0-zorba.N. From 6 on, validation writes nothing into a grammar,
+ * so the validators of a locked grammar pool can be shared by threads.
+ */
+#define ZORBA_XERCES_FORK_PATCHLEVEL 6
+
 /** DO NOT MODIFY BELOW THIS LINE */
 
 /**
