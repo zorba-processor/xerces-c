@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<values xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="list-enumeration.xsd">
+<base>1 2</base>
+<base>3.0 4</base>
+<narrow>3 4</narrow>
+<narrow>3 4.00</narrow>
+<length>1 2</length>
+<union>3 4</union>
+<union>2026-12-06</union>
+<att v="3 4"/>
+<base>5 6</base>
+<narrow>1 2</narrow>
+<length>5 6</length>
+<union>1 2</union>
+<att v="1 2"/>
+</values>
