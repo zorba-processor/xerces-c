@@ -1459,6 +1459,16 @@ Op* RegularExpression::compile(const Token* const token, Op* const next,
         break;
     case Token::T_RANGE:
     case Token::T_NRANGE:
+        {
+            // Matching only reads the token, so a compiled expression can be
+            // shared by threads: build its map (and its case-insensitive
+            // token) now instead of on the first match.
+            RangeToken* const rangeTok =
+                const_cast<RangeToken*>(static_cast<const RangeToken*>(token));
+            rangeTok->createMap();
+            if (isSet(fOptions, IGNORE_CASE))
+                rangeTok->getCaseInsensitiveToken(fTokenFactory);
+        }
         ret = fOpFactory.createRangeOp(token);
         ret->setNextOp(next);
         break;
