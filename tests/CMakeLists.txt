@@ -80,6 +80,10 @@ add_test_executable(DOMTypeInfoTest
   src/DOM/TypeInfo/TypeInfo.hpp
 )
 
+add_test_executable(DestructorMemTest
+  src/DestructorMemTest/DestructorMemTest.cpp
+)
+
 add_test_executable(EncodingTest
   src/EncodingTest/EncodingTest.cpp
 )
@@ -207,6 +211,8 @@ endif()
 add_xerces_test(MemHandlerTest   COMMAND MemHandlerTest EXPECT_FAIL)
 add_xerces_test(MemHandlerTest1  COMMAND MemHandlerTest -v=always -n -r=2 personal.xml)
 add_xerces_test(MemHandlerTest2  COMMAND MemHandlerTest -v=always -n -r=2 -s -f personal-schema.xml)
+
+add_xerces_test(DestructorMemTest COMMAND DestructorMemTest)
 
 add_xerces_test(DOMTypeInfoTest WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src/DOM/TypeInfo" COMMAND DOMTypeInfoTest)
 

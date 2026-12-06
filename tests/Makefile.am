@@ -69,6 +69,9 @@ testprogs +=                                    DOMTypeInfoTest
 DOMTypeInfoTest_SOURCES =                       src/DOM/TypeInfo/TypeInfo.cpp \
                                                 src/DOM/TypeInfo/TypeInfo.hpp
 
+testprogs +=                                    DestructorMemTest
+DestructorMemTest_SOURCES =                     src/DestructorMemTest/DestructorMemTest.cpp
+
 testprogs +=                                    EncodingTest
 EncodingTest_SOURCES = 	                        src/EncodingTest/EncodingTest.cpp
 
@@ -172,6 +175,7 @@ TESTS =					scripts/DOMTest \
 					scripts/MemHandlerTest \
 					scripts/MemHandlerTest1 \
 					scripts/MemHandlerTest2 \
+					scripts/DestructorMemTest \
 					scripts/DOMTypeInfoTest
 
 if XERCES_USE_CHAR16
