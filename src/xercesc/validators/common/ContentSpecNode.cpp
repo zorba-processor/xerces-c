@@ -98,21 +98,32 @@ void ContentSpecNode::cleanup()
     fElement = NULL;
 }
 
+// Deletes the subtree of node without allocating, since it runs in
+// destructors, also when memory is exhausted: a right rotation lifts each
+// adopted first child above its parent until node has none, then node is
+// deleted and its adopted second child takes its place.
 void ContentSpecNode::deleteChildNode(ContentSpecNode* node)
 {
-	ValueStackOf<ContentSpecNode*> toBeDeleted(10, fMemoryManager);
-	toBeDeleted.push(node);
-	while(!toBeDeleted.empty())
-	{
-		ContentSpecNode* node = toBeDeleted.pop();
-		if(node==0)
-			continue;
-		if(node->isFirstAdopted())
-			toBeDeleted.push(node->orphanFirst());
-		if(node->isSecondAdopted())
-			toBeDeleted.push(node->orphanSecond());
-		delete node;
-	}
+    while (node)
+    {
+        if (node->fAdoptFirst && node->fFirst)
+        {
+            ContentSpecNode* const first = node->fFirst;
+            node->fFirst = first->fSecond;
+            node->fAdoptFirst = first->fAdoptSecond;
+            first->fSecond = node;
+            first->fAdoptSecond = true;
+            node = first;
+        }
+        else
+        {
+            ContentSpecNode* const next = node->fAdoptSecond ? node->fSecond : 0;
+            node->fFirst = 0;
+            node->fSecond = 0;
+            delete node;
+            node = next;
+        }
+    }
 }
 
 class formatNodeHolder
